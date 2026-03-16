@@ -12,7 +12,8 @@ import {
   Search,
   AlertTriangle,
   Info,
-  MapPin
+  MapPin,
+  Waves
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { mockRiskZones } from '@/app/lib/mock-data';
