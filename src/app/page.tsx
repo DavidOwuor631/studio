@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState, useEffect } from 'react';
@@ -21,7 +22,6 @@ import {
 } from 'lucide-react';
 import { mockWeatherData, mockRiskZones, mockAlerts } from '@/app/lib/mock-data';
 import { floodRiskExplanation } from '@/ai/flows/flood-risk-explanation';
-import { personalizedPreparednessGuidance } from '@/ai/flows/personalized-preparedness-guidance';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
@@ -34,7 +34,6 @@ export default function Dashboard() {
   async function updatePrediction() {
     setIsLoading(true);
     try {
-      // Simulate backend ML model call
       const risk: "Low" | "Medium" | "High" = "High";
       setRiskLevel(risk);
 
@@ -46,7 +45,8 @@ export default function Dashboard() {
       });
       setAiExplanation(explanation.explanation);
     } catch (error) {
-      console.error(error);
+      console.error("Failed to update prediction:", error);
+      setAiExplanation("AI risk analysis is currently unavailable. Please verify your Gemini API key is configured in the .env file.");
     } finally {
       setIsLoading(false);
     }
@@ -79,10 +79,8 @@ export default function Dashboard() {
         </div>
       </header>
 
-      {/* Main Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         
-        {/* Risk Status Card */}
         <Card className="lg:col-span-8 overflow-hidden border-t-4 border-t-destructive shadow-md">
           <CardHeader className="bg-destructive/5 pb-2">
             <div className="flex justify-between items-start">
@@ -113,9 +111,9 @@ export default function Dashboard() {
                   <Info className="w-4 h-4" />
                   AI Prediction Analysis
                 </h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+                <div className="text-sm text-muted-foreground leading-relaxed whitespace-pre-wrap">
                   {isLoading ? "Generating real-time risk analysis..." : aiExplanation}
-                </p>
+                </div>
               </div>
 
               <div className="flex flex-wrap gap-4 pt-4">
@@ -133,7 +131,6 @@ export default function Dashboard() {
           </CardContent>
         </Card>
 
-        {/* Current Weather Card */}
         <Card className="lg:col-span-4 shadow-sm">
           <CardHeader>
             <CardTitle className="text-lg">Real-time Weather</CardTitle>
@@ -176,7 +173,6 @@ export default function Dashboard() {
           </CardContent>
         </Card>
 
-        {/* Recent Alerts List */}
         <div className="lg:col-span-4 space-y-4">
           <h3 className="font-bold text-lg flex items-center gap-2 px-1">
             <Bell className="w-5 h-5 text-primary" />
@@ -196,7 +192,6 @@ export default function Dashboard() {
           ))}
         </div>
 
-        {/* Forecast / Data Cards */}
         <Card className="lg:col-span-8 shadow-sm">
           <CardHeader>
             <CardTitle className="text-lg">48-Hour Forecast Prediction</CardTitle>
