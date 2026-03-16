@@ -103,7 +103,17 @@ export default function FloodMapPage() {
 
         {/* Map View */}
         <div className="lg:col-span-3 relative rounded-2xl overflow-hidden border bg-white shadow-inner map-container">
-          {/* Simulated Map Markers */}
+          {/* Live Map Embed */}
+          <iframe 
+            width="100%" 
+            height="100%" 
+            className="absolute inset-0 grayscale opacity-40 contrast-125 pointer-events-none"
+            frameBorder="0" 
+            scrolling="no" 
+            src={`https://maps.google.com/maps?q=${selectedZone ? encodeURIComponent(selectedZone.name) : 'Riverside'}&t=&z=13&ie=UTF8&iwloc=&output=embed`}
+          />
+
+          {/* Simulated Overlay Markers */}
           {mockRiskZones.map((zone) => (
             <div 
               key={zone.id}
@@ -111,9 +121,7 @@ export default function FloodMapPage() {
               style={{ left: `${zone.coordinates.x}%`, top: `${zone.coordinates.y}%` }}
               onClick={() => setSelectedZone(zone)}
             >
-              <div className={cn(
-                "relative group",
-              )}>
+              <div className={cn("relative group")}>
                 <div className={cn(
                   "w-6 h-6 rounded-full flex items-center justify-center shadow-lg border-2 border-white",
                   zone.risk === 'High' ? "bg-destructive risk-pulse" : 
@@ -122,7 +130,6 @@ export default function FloodMapPage() {
                    <AlertTriangle className="w-3 h-3 text-white" />
                 </div>
                 
-                {/* Hover Label */}
                 <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-black/80 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 whitespace-nowrap pointer-events-none transition-opacity">
                   {zone.name}
                 </div>
@@ -181,7 +188,7 @@ export default function FloodMapPage() {
           )}
 
           {/* Background Map Placeholder */}
-          <div className="absolute inset-0 opacity-10 flex items-center justify-center">
+          <div className="absolute inset-0 opacity-10 flex items-center justify-center pointer-events-none">
              <Waves className="w-64 h-64 text-primary animate-pulse-slow" />
           </div>
         </div>
