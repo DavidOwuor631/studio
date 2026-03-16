@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-flood",
+      "description": "City with rising water levels and emergency services",
+      "imageUrl": "https://picsum.photos/seed/flood1/1200/800",
+      "imageHint": "flood city"
+    },
+    {
+      "id": "weather-map",
+      "description": "Satellite weather map showing heavy rainfall patterns",
+      "imageUrl": "https://picsum.photos/seed/weather1/800/600",
+      "imageHint": "weather map"
+    },
+    {
+      "id": "river-levels",
+      "description": "A close up of a water level measurement gauge in a river",
+      "imageUrl": "https://picsum.photos/seed/river/400/300",
+      "imageHint": "river gauge"
+    }
+  ]
 }
